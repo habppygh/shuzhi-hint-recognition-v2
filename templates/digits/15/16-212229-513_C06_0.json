@@ -1,0 +1,23 @@
+{
+  "sample_id": "16-212229-513_C06_0",
+  "digit": 15,
+  "provenance": "external_patch_two_digit_15_fullwidth",
+  "source_image": "MuMu-20261216-212229-513.png",
+  "source_sha256": "78E9C52234DBC85378DA2C19E6F0B73C5091926258E558E84952A6CAE0CB740D",
+  "plate_kind": "col",
+  "plate_index": 6,
+  "band_index": 0,
+  "clue": 15,
+  "bbox_in_image": {
+    "x": 353,
+    "y": 473,
+    "w": 29,
+    "h": 26
+  },
+  "native_w": 29,
+  "native_h": 26,
+  "ink_px": 550,
+  "normalize_scheme": "N1_h24_center",
+  "two_digit_template": true,
+  "note": "两位数 15（顶部列板竖直两位数块；整块plate全宽掩膜提取，避免INSET=2裁掉左侧，参考13重切修正）"
+}
