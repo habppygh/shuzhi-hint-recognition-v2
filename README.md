@@ -39,6 +39,14 @@ python tools\recognize_shot.py 图片路径.png    # 指定截图
 
 输出顺序固定：先 `行线索:`（左侧行板，从上往下），后 `列线索:`（顶部列板，从左往右）；区间按空格分隔。脚本只打印结果，不写项目记录，复用 `run_recognize_v2.py` 的模板/切割/分组逻辑，不改冻结 `src/`。若检测到的行/列板数量不是 15×15，或出现可疑两位数分组，会在 stderr 打印提示。
 
+## 棋盘网格线描线（检查棋盘定位精度）
+
+```
+python tools\draw_board_grid.py 截图路径.png [输出路径.png]
+```
+
+先用既有 `layout.detect_layout()` 的格色棋盘框找到棋盘左上/右下锚点，再在棋盘内部做投影逐条定位 14 条内部横/竖网格线，并用棕色掩膜定位 4 条外边框，最终在截图上叠加 16 条横线 + 16 条竖线的红线并打印每条线坐标/间距。不修改冻结 `src/`，也不影响识别输出。
+
 ## 模板补丁
 
 - **数字 9 补丁**：S16 模板库没有 `9` 目录，1-NN 把 `9` 误判成 `8` 或 `0`。从 `MuMu-20261216-141952-905.png`（第23关）的两个 `9` 字块补了 2 份 `N1_h24_center` 模板（`templates/digits/9/`）。详见 `docs/missing9_patch.md`。
@@ -87,6 +95,8 @@ python tools\recognize_shot.py 图片路径.png    # 指定截图
 src/      冻结模块（来自旧仓库 f425eec 的 03_src，未改动）
 templates/digits/   116 份 N1 模板（S16 的 94 份 - 残缺8 1 份 + 干净8 2 份 + 9 2 份 + 6/7 各补 6 份 + 两位数 10 2 份 + 11 2 份 + 13 1 份 + 14 1 份 + 15 1 份）
 tools/run_recognize_v2.py   v2 识别脚本（load_templates 扫描 templates/digits 下全部数字目录 0~11、13、14、15）
+tools/recognize_shot.py     单图即时识别入口
+tools/draw_board_grid.py    棋盘 16×16 网格线检测与红线叠加（精度检查）
 samples/  6 张测试截图
 results/  v2_results.json + F_095555_R12_grouped.png
 docs/     v2_grouping_report.md、missing9_patch.md、missing8_patch.md、missing67_and_two_digit10_patch.md、two_digit_11_13_patch.md、two_digit_14_patch.md、two_digit_15_patch.md
