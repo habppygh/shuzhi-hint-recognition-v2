@@ -30,6 +30,15 @@ python tools/run_recognize_v2.py
 
 输入为 `samples/` 下的 6 张截图（共 150 块板），输出写入 `results/v2_results.json`（含逐板字块、advance/gap、改前/改后线索与真值对比）和 `results/F_095555_R12_grouped.png`。
 
+## 单图即时识别（发图即跑）
+
+```
+python tools\recognize_shot.py                 # 自动取 D:\我的文档\MuMu共享文件夹\Screenshots 下最新一张 png
+python tools\recognize_shot.py 图片路径.png    # 指定截图
+```
+
+输出顺序固定：先 `行线索:`（左侧行板，从上往下），后 `列线索:`（顶部列板，从左往右）；区间按空格分隔。脚本只打印结果，不写项目记录，复用 `run_recognize_v2.py` 的模板/切割/分组逻辑，不改冻结 `src/`。若检测到的行/列板数量不是 15×15，或出现可疑两位数分组，会在 stderr 打印提示。
+
 ## 模板补丁
 
 - **数字 9 补丁**：S16 模板库没有 `9` 目录，1-NN 把 `9` 误判成 `8` 或 `0`。从 `MuMu-20261216-141952-905.png`（第23关）的两个 `9` 字块补了 2 份 `N1_h24_center` 模板（`templates/digits/9/`）。详见 `docs/missing9_patch.md`。
