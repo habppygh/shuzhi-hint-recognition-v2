@@ -17,6 +17,9 @@
 （来源 MuMu-20261216-141952-905.png，见 docs/missing9_patch.md）；本脚本的切割/分组/分类函数未改。
 2026-12-16 补丁2：旧模板8右侧被ROI裁切，导致6→8。已删除残缺8模板，改用顶部列板完整8模板2份
 （第23关C04、第20关C04，见 docs/missing8_patch.md）；模板总数97，脚本函数未改。
+2026-12-16 补丁3：补充 6/7 各 6 份干净模板（见 docs/missing67_and_two_digit10_patch.md）；
+并新增两位数整块模板类 `10`（templates/digits/10，2 份，处理粘连成单块的 10）。
+load_templates 改为扫描 templates/digits 下全部数字目录（0~10），切割/分组/距离未改。
 """
 import os, sys, json, glob
 
@@ -84,8 +87,11 @@ GT = {
 
 def load_templates():
     tpls = []
-    for d in range(10):
-        dd = os.path.join(TPL_DIR, str(d))
+    for dn in sorted(os.listdir(TPL_DIR), key=lambda s: (0, int(s)) if s.isdigit() else (1, s)):
+        if not dn.isdigit():
+            continue
+        d = int(dn)
+        dd = os.path.join(TPL_DIR, dn)
         if not os.path.isdir(dd):
             continue
         for fn in sorted(os.listdir(dd)):
@@ -154,11 +160,12 @@ def run_plate(img, plate, axis, tpls):
         digits = [glyphs[j]["pred"] for j in g]
         text = "".join(str(d) for d in digits)
         val = int(text)
+        multi = (len(g) > 1) or any(d >= 10 for d in digits)
         clues.append({
             "text": text, "glyph_idx": g,
             "advances_inside": [advs[j - 1] for j in g[1:]] if len(g) > 1 else [],
-            "two_digit": len(g) > 1,
-            "valid_two_digit": (10 <= val <= 15) if len(g) > 1 else True,
+            "two_digit": multi,
+            "valid_two_digit": (10 <= val <= 15) if multi else True,
         })
     old_clues = [str(g["pred"]) for g in glyphs]                       # 改版前：每个字块一条线索
     new_clues = [c["text"] for c in clues]                             # 改版后

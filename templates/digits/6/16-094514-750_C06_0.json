@@ -1,0 +1,22 @@
+{
+  "sample_id": "16-094514-750_C06_0",
+  "digit": 6,
+  "provenance": "external_patch_level19",
+  "source_image": "10MuMu-20261216-094514-750.png",
+  "source_sha256": "BF47EAE14328A3F82B556624B3D69AF94EFA890748130D9CF6F345B57BD9F6F7",
+  "plate_kind": "col",
+  "plate_index": 6,
+  "band_index": 0,
+  "clue": 62,
+  "bbox_in_image": {
+    "x": 482,
+    "y": 443,
+    "w": 28,
+    "h": 39
+  },
+  "native_w": 28,
+  "native_h": 39,
+  "ink_px": 825,
+  "normalize_scheme": "N1_h24_center",
+  "note": "S16 仅有 1 份 6，样本偏少；补自第19关 10×10 顶部列板 C06 大字 6"
+}

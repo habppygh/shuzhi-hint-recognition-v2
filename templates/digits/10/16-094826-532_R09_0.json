@@ -1,0 +1,23 @@
+{
+  "sample_id": "16-094826-532_R09_0",
+  "digit": 10,
+  "provenance": "external_patch_two_digit_level20",
+  "source_image": "10MuMu-20261216-094826-532.png",
+  "source_sha256": "8196B22703ABED8D5F5E30FC68E27EEA3429866543580AE658CF87D73833361F",
+  "plate_kind": "row",
+  "plate_index": 9,
+  "band_index": 0,
+  "clue": 10,
+  "bbox_in_image": {
+    "x": 67,
+    "y": 1072,
+    "w": 43,
+    "h": 38
+  },
+  "native_w": 43,
+  "native_h": 38,
+  "ink_px": 1253,
+  "normalize_scheme": "N1_h24_center",
+  "note": "两位数 10 粘连成单块，旧 1-NN 误判为 4；补第20关行板 R09 整块 10 模板（整块 1+0 粘连字形，按 N1_h24_center 归一化，类名 10）",
+  "two_digit_template": true
+}

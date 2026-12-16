@@ -1,0 +1,22 @@
+{
+  "sample_id": "16-141952-905_R03_0",
+  "digit": 7,
+  "provenance": "external_patch_level23",
+  "source_image": "MuMu-20261216-141952-905.png",
+  "source_sha256": "F312DED1BEB23C4FE3E489D3AF7B5F47782F027D8220E310DB18A138FE53D41C",
+  "plate_kind": "row",
+  "plate_index": 3,
+  "band_index": 0,
+  "clue": 71,
+  "bbox_in_image": {
+    "x": 68,
+    "y": 629,
+    "w": 18,
+    "h": 24
+  },
+  "native_w": 18,
+  "native_h": 24,
+  "ink_px": 252,
+  "normalize_scheme": "N1_h24_center",
+  "note": "S16 仅有 1 份 7，样本偏少；补自第23关行板 R03 干净 7"
+}

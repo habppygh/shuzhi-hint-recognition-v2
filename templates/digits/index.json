@@ -3,7 +3,7 @@
   "scheme_desc": "等比缩放到高 24，保持宽高比，按外接框中心贴到 32x32",
   "canvas": 32,
   "target": 24,
-  "source": "S16 only + patches: digit 9 (level23), digit 8 clean replacement (level23/level20)",
+  "source": "S16 only + patches: digit 9 (level23), digit 8 clean replacement (level23/level20), digits 6/7 supplement + two-digit 10 (level18/19/20/22/23)",
   "backup_of_previous": "digits_20261213-222251",
   "digits": {
     "0": {
@@ -771,7 +771,7 @@
       "status": "OK"
     },
     "6": {
-      "n": 1,
+      "n": 7,
       "samples": [
         {
           "sample_id": "11-035706-099_C10_2",
@@ -780,12 +780,60 @@
           "native_h": 26,
           "clue": 6,
           "plate": "C10#2"
+        },
+        {
+          "sample_id": "16-141952-905_C07_0",
+          "provenance": "external_patch_level23",
+          "native_w": 18,
+          "native_h": 26,
+          "clue": 65,
+          "plate": "C07#0"
+        },
+        {
+          "sample_id": "16-083354-224_C01_0",
+          "provenance": "external_patch_level18",
+          "native_w": 19,
+          "native_h": 26,
+          "clue": 6,
+          "plate": "C01#0"
+        },
+        {
+          "sample_id": "16-141952-905_R04_0",
+          "provenance": "external_patch_level23",
+          "native_w": 19,
+          "native_h": 25,
+          "clue": 621,
+          "plate": "R04#0"
+        },
+        {
+          "sample_id": "16-141952-905_R11_1",
+          "provenance": "external_patch_level23",
+          "native_w": 19,
+          "native_h": 25,
+          "clue": 263,
+          "plate": "R11#1"
+        },
+        {
+          "sample_id": "16-094514-750_C06_0",
+          "provenance": "external_patch_level19",
+          "native_w": 28,
+          "native_h": 39,
+          "clue": 62,
+          "plate": "C06#0"
+        },
+        {
+          "sample_id": "16-094826-532_C08_2",
+          "provenance": "external_patch_level20",
+          "native_w": 28,
+          "native_h": 39,
+          "clue": 116,
+          "plate": "C08#2"
         }
       ],
-      "status": "LOW_SAMPLE"
+      "status": "OK"
     },
     "7": {
-      "n": 1,
+      "n": 7,
       "samples": [
         {
           "sample_id": "11-035706-099_R10_1",
@@ -794,9 +842,57 @@
           "native_h": 25,
           "clue": 7,
           "plate": "R10#1"
+        },
+        {
+          "sample_id": "16-141952-905_C08_1",
+          "provenance": "external_patch_level23",
+          "native_w": 18,
+          "native_h": 25,
+          "clue": 175,
+          "plate": "C08#1"
+        },
+        {
+          "sample_id": "16-141952-905_R00_1",
+          "provenance": "external_patch_level23",
+          "native_w": 16,
+          "native_h": 25,
+          "clue": 37,
+          "plate": "R00#1"
+        },
+        {
+          "sample_id": "16-141952-905_R03_0",
+          "provenance": "external_patch_level23",
+          "native_w": 18,
+          "native_h": 24,
+          "clue": 71,
+          "plate": "R03#0"
+        },
+        {
+          "sample_id": "16-095555-032_C00_1",
+          "provenance": "external_patch_level22",
+          "native_w": 18,
+          "native_h": 25,
+          "clue": 371,
+          "plate": "C00#1"
+        },
+        {
+          "sample_id": "16-094514-750_R06_0",
+          "provenance": "external_patch_level19",
+          "native_w": 26,
+          "native_h": 38,
+          "clue": 7,
+          "plate": "R06#0"
+        },
+        {
+          "sample_id": "16-083354-224_R06_0",
+          "provenance": "external_patch_level18",
+          "native_w": 18,
+          "native_h": 24,
+          "clue": 72,
+          "plate": "R06#0"
         }
       ],
-      "status": "LOW_SAMPLE"
+      "status": "OK"
     },
     "8": {
       "n": 2,
@@ -843,18 +939,37 @@
       ],
       "status": "LOW_SAMPLE",
       "patch_note": "S16 missing digit 9; added from MuMu-20261216-141952-905 (2 glyphs)"
+    },
+    "10": {
+      "n": 2,
+      "samples": [
+        {
+          "sample_id": "16-094514-750_R08_0",
+          "provenance": "external_patch_two_digit_level19",
+          "native_w": 43,
+          "native_h": 39,
+          "clue": 10,
+          "plate": "R08#0"
+        },
+        {
+          "sample_id": "16-094826-532_R09_0",
+          "provenance": "external_patch_two_digit_level20",
+          "native_w": 43,
+          "native_h": 38,
+          "clue": 10,
+          "plate": "R09#0"
+        }
+      ],
+      "status": "LOW_SAMPLE"
     }
   },
   "last_patch": {
-    "digit": 8,
-    "removed_samples": [
-      "11-035706-099_R09_0"
-    ],
+    "digit": 10,
     "added_samples": [
-      "16-141952-905_C04_0",
-      "16-094826-532_C04_0"
+      "16-094514-750_R08_0",
+      "16-094826-532_R09_0"
     ],
-    "reason": "旧模板8右侧被ROI裁掉（右边缘墨量21px，正常约7px），导致6被误判成8",
+    "reason": "两位数 10 粘连成单块被误判，新增整块两位数 10 模板（类名 10）",
     "date": "2026-12-16"
   },
   "patches": [
@@ -879,6 +994,41 @@
         "16-094826-532_C04_0"
       ],
       "reason": "旧模板8右侧被ROI裁掉（右边缘墨量21px，正常约7px），导致6被误判成8",
+      "date": "2026-12-16"
+    },
+    {
+      "digit": 6,
+      "added_samples": [
+        "16-141952-905_C07_0",
+        "16-083354-224_C01_0",
+        "16-141952-905_R04_0",
+        "16-141952-905_R11_1",
+        "16-094514-750_C06_0",
+        "16-094826-532_C08_2"
+      ],
+      "reason": "S16 仅有 1 份 6，补充第18/19/20/23关干净 6 模板",
+      "date": "2026-12-16"
+    },
+    {
+      "digit": 7,
+      "added_samples": [
+        "16-141952-905_C08_1",
+        "16-141952-905_R00_1",
+        "16-141952-905_R03_0",
+        "16-095555-032_C00_1",
+        "16-094514-750_R06_0",
+        "16-083354-224_R06_0"
+      ],
+      "reason": "S16 仅有 1 份 7，补充第18/19/22/23关干净 7 模板",
+      "date": "2026-12-16"
+    },
+    {
+      "digit": 10,
+      "added_samples": [
+        "16-094514-750_R08_0",
+        "16-094826-532_R09_0"
+      ],
+      "reason": "两位数 10 粘连成单块被误判，新增整块两位数 10 模板（类名 10）",
       "date": "2026-12-16"
     }
   ]
