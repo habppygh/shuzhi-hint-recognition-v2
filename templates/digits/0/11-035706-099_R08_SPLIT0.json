@@ -1,0 +1,31 @@
+{
+  "sample_id": "11-035706-099_R08_SPLIT0",
+  "digit": 0,
+  "provenance": "derived_from_glued_block",
+  "source_image": "MuMu-20261211-035706-099.png",
+  "source_sha256": "DF52A0593736F28A86649B7A21E9E75FDA169FBEA996C837AFA5B9A02F384E00",
+  "plate_kind": "row",
+  "plate_index": 8,
+  "band_index": 0,
+  "clue": 10,
+  "split_cut": 10,
+  "split_origin_in_block": {
+    "x": 11,
+    "y": 0
+  },
+  "split_report": "debug/m3/split_10_report.json",
+  "split_report_sha256": "C5F4F633770284A434F2D3AA625C3483DC7D17575402253698973F17975E014C",
+  "split_status": "OK",
+  "split_accepted": true,
+  "bbox_in_image": {
+    "x": 68,
+    "y": 826,
+    "w": 18,
+    "h": 25
+  },
+  "native_w": 18,
+  "native_h": 25,
+  "ink_px": 350,
+  "note": "0 无独立样本，本样本由 10 粘连块按 C 方案切出；不可当作独立真实样本",
+  "normalize_scheme": "N1_h24_center"
+}

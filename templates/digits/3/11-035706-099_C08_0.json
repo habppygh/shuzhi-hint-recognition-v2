@@ -1,0 +1,21 @@
+{
+  "sample_id": "11-035706-099_C08_0",
+  "digit": 3,
+  "provenance": "S16_independent",
+  "source_image": "MuMu-20261211-035706-099.png",
+  "source_sha256": "DF52A0593736F28A86649B7A21E9E75FDA169FBEA996C837AFA5B9A02F384E00",
+  "plate_kind": "col",
+  "plate_index": 8,
+  "band_index": 0,
+  "clue": 3,
+  "bbox_in_image": {
+    "x": 439,
+    "y": 353,
+    "w": 17,
+    "h": 26
+  },
+  "native_w": 17,
+  "native_h": 26,
+  "ink_px": 306,
+  "normalize_scheme": "N1_h24_center"
+}

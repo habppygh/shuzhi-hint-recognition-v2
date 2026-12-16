@@ -1,0 +1,821 @@
+{
+  "scheme": "N1_h24_center",
+  "scheme_desc": "等比缩放到高 24，保持宽高比，按外接框中心贴到 32x32",
+  "canvas": 32,
+  "target": 24,
+  "source": "S16 only",
+  "backup_of_previous": "digits_20261213-222251",
+  "digits": {
+    "0": {
+      "n": 1,
+      "samples": [
+        {
+          "sample_id": "11-035706-099_R08_SPLIT0",
+          "provenance": "derived_from_glued_block",
+          "native_w": 18,
+          "native_h": 25,
+          "clue": 10,
+          "plate": "R08#0"
+        }
+      ],
+      "status": "LOW_SAMPLE"
+    },
+    "1": {
+      "n": 43,
+      "samples": [
+        {
+          "sample_id": "11-035706-099_R02_0",
+          "provenance": "S16_independent",
+          "native_w": 12,
+          "native_h": 24,
+          "clue": 1,
+          "plate": "R02#0"
+        },
+        {
+          "sample_id": "11-035706-099_R03_3",
+          "provenance": "S16_independent",
+          "native_w": 12,
+          "native_h": 24,
+          "clue": 1,
+          "plate": "R03#3"
+        },
+        {
+          "sample_id": "11-035706-099_R04_1",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 24,
+          "clue": 1,
+          "plate": "R04#1"
+        },
+        {
+          "sample_id": "11-035706-099_R05_0",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 24,
+          "clue": 1,
+          "plate": "R05#0"
+        },
+        {
+          "sample_id": "11-035706-099_R07_0",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 24,
+          "clue": 1,
+          "plate": "R07#0"
+        },
+        {
+          "sample_id": "11-035706-099_R07_3",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 24,
+          "clue": 1,
+          "plate": "R07#3"
+        },
+        {
+          "sample_id": "11-035706-099_R08_1",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 24,
+          "clue": 1,
+          "plate": "R08#1"
+        },
+        {
+          "sample_id": "11-035706-099_R10_0",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "R10#0"
+        },
+        {
+          "sample_id": "11-035706-099_R13_1",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "R13#1"
+        },
+        {
+          "sample_id": "11-035706-099_R14_0",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 11,
+          "plate": "R14#0"
+        },
+        {
+          "sample_id": "11-035706-099_R14_1",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 11,
+          "plate": "R14#1"
+        },
+        {
+          "sample_id": "11-035706-099_C00_0",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C00#0"
+        },
+        {
+          "sample_id": "11-035706-099_C00_1",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C00#1"
+        },
+        {
+          "sample_id": "11-035706-099_C01_1",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C01#1"
+        },
+        {
+          "sample_id": "11-035706-099_C02_1",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C02#1"
+        },
+        {
+          "sample_id": "11-035706-099_C03_0",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C03#0"
+        },
+        {
+          "sample_id": "11-035706-099_C04_0",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C04#0"
+        },
+        {
+          "sample_id": "11-035706-099_C05_0",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C05#0"
+        },
+        {
+          "sample_id": "11-035706-099_C06_0",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C06#0"
+        },
+        {
+          "sample_id": "11-035706-099_C06_1",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C06#1"
+        },
+        {
+          "sample_id": "11-035706-099_C06_3",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C06#3"
+        },
+        {
+          "sample_id": "11-035706-099_C06_4",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C06#4"
+        },
+        {
+          "sample_id": "11-035706-099_C07_0",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C07#0"
+        },
+        {
+          "sample_id": "11-035706-099_C07_3",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C07#3"
+        },
+        {
+          "sample_id": "11-035706-099_C07_4",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C07#4"
+        },
+        {
+          "sample_id": "11-035706-099_C08_1",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C08#1"
+        },
+        {
+          "sample_id": "11-035706-099_C08_3",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C08#3"
+        },
+        {
+          "sample_id": "11-035706-099_C08_4",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C08#4"
+        },
+        {
+          "sample_id": "11-035706-099_C10_1",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C10#1"
+        },
+        {
+          "sample_id": "11-035706-099_C10_3",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C10#3"
+        },
+        {
+          "sample_id": "11-035706-099_C10_4",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C10#4"
+        },
+        {
+          "sample_id": "11-035706-099_C11_1",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C11#1"
+        },
+        {
+          "sample_id": "11-035706-099_C11_2",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C11#2"
+        },
+        {
+          "sample_id": "11-035706-099_C12_0",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C12#0"
+        },
+        {
+          "sample_id": "11-035706-099_C12_1",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C12#1"
+        },
+        {
+          "sample_id": "11-035706-099_C12_2",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C12#2"
+        },
+        {
+          "sample_id": "11-035706-099_C12_3",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C12#3"
+        },
+        {
+          "sample_id": "11-035706-099_C12_4",
+          "provenance": "S16_independent",
+          "native_w": 11,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C12#4"
+        },
+        {
+          "sample_id": "11-035706-099_C13_0",
+          "provenance": "S16_independent",
+          "native_w": 12,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C13#0"
+        },
+        {
+          "sample_id": "11-035706-099_C13_1",
+          "provenance": "S16_independent",
+          "native_w": 12,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C13#1"
+        },
+        {
+          "sample_id": "11-035706-099_C14_0",
+          "provenance": "S16_independent",
+          "native_w": 12,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C14#0"
+        },
+        {
+          "sample_id": "11-035706-099_C14_2",
+          "provenance": "S16_independent",
+          "native_w": 12,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C14#2"
+        },
+        {
+          "sample_id": "11-035706-099_C14_3",
+          "provenance": "S16_independent",
+          "native_w": 12,
+          "native_h": 25,
+          "clue": 1,
+          "plate": "C14#3"
+        }
+      ],
+      "status": "OK"
+    },
+    "2": {
+      "n": 16,
+      "samples": [
+        {
+          "sample_id": "11-035706-099_R00_0",
+          "provenance": "S16_independent",
+          "native_w": 19,
+          "native_h": 25,
+          "clue": 2,
+          "plate": "R00#0"
+        },
+        {
+          "sample_id": "11-035706-099_R00_2",
+          "provenance": "S16_independent",
+          "native_w": 17,
+          "native_h": 25,
+          "clue": 2,
+          "plate": "R00#2"
+        },
+        {
+          "sample_id": "11-035706-099_R02_1",
+          "provenance": "S16_independent",
+          "native_w": 19,
+          "native_h": 24,
+          "clue": 2,
+          "plate": "R02#1"
+        },
+        {
+          "sample_id": "11-035706-099_R03_0",
+          "provenance": "S16_independent",
+          "native_w": 19,
+          "native_h": 24,
+          "clue": 2,
+          "plate": "R03#0"
+        },
+        {
+          "sample_id": "11-035706-099_R03_1",
+          "provenance": "S16_independent",
+          "native_w": 18,
+          "native_h": 24,
+          "clue": 2,
+          "plate": "R03#1"
+        },
+        {
+          "sample_id": "11-035706-099_R03_2",
+          "provenance": "S16_independent",
+          "native_w": 18,
+          "native_h": 24,
+          "clue": 2,
+          "plate": "R03#2"
+        },
+        {
+          "sample_id": "11-035706-099_R04_0",
+          "provenance": "S16_independent",
+          "native_w": 19,
+          "native_h": 24,
+          "clue": 2,
+          "plate": "R04#0"
+        },
+        {
+          "sample_id": "11-035706-099_R06_2",
+          "provenance": "S16_independent",
+          "native_w": 17,
+          "native_h": 24,
+          "clue": 2,
+          "plate": "R06#2"
+        },
+        {
+          "sample_id": "11-035706-099_C01_0",
+          "provenance": "S16_independent",
+          "native_w": 19,
+          "native_h": 25,
+          "clue": 2,
+          "plate": "C01#0"
+        },
+        {
+          "sample_id": "11-035706-099_C04_1",
+          "provenance": "S16_independent",
+          "native_w": 18,
+          "native_h": 25,
+          "clue": 2,
+          "plate": "C04#1"
+        },
+        {
+          "sample_id": "11-035706-099_C05_1",
+          "provenance": "S16_independent",
+          "native_w": 18,
+          "native_h": 25,
+          "clue": 2,
+          "plate": "C05#1"
+        },
+        {
+          "sample_id": "11-035706-099_C05_3",
+          "provenance": "S16_independent",
+          "native_w": 18,
+          "native_h": 25,
+          "clue": 2,
+          "plate": "C05#3"
+        },
+        {
+          "sample_id": "11-035706-099_C09_2",
+          "provenance": "S16_independent",
+          "native_w": 18,
+          "native_h": 25,
+          "clue": 2,
+          "plate": "C09#2"
+        },
+        {
+          "sample_id": "11-035706-099_C10_0",
+          "provenance": "S16_independent",
+          "native_w": 18,
+          "native_h": 25,
+          "clue": 2,
+          "plate": "C10#0"
+        },
+        {
+          "sample_id": "11-035706-099_C13_2",
+          "provenance": "S16_independent",
+          "native_w": 18,
+          "native_h": 25,
+          "clue": 2,
+          "plate": "C13#2"
+        },
+        {
+          "sample_id": "11-035706-099_C14_1",
+          "provenance": "S16_independent",
+          "native_w": 19,
+          "native_h": 25,
+          "clue": 2,
+          "plate": "C14#1"
+        }
+      ],
+      "status": "OK"
+    },
+    "3": {
+      "n": 15,
+      "samples": [
+        {
+          "sample_id": "11-035706-099_R01_0",
+          "provenance": "S16_independent",
+          "native_w": 17,
+          "native_h": 24,
+          "clue": 3,
+          "plate": "R01#0"
+        },
+        {
+          "sample_id": "11-035706-099_R01_1",
+          "provenance": "S16_independent",
+          "native_w": 17,
+          "native_h": 24,
+          "clue": 3,
+          "plate": "R01#1"
+        },
+        {
+          "sample_id": "11-035706-099_R01_2",
+          "provenance": "S16_independent",
+          "native_w": 16,
+          "native_h": 24,
+          "clue": 3,
+          "plate": "R01#2"
+        },
+        {
+          "sample_id": "11-035706-099_R02_2",
+          "provenance": "S16_independent",
+          "native_w": 16,
+          "native_h": 24,
+          "clue": 3,
+          "plate": "R02#2"
+        },
+        {
+          "sample_id": "11-035706-099_R03_4",
+          "provenance": "S16_independent",
+          "native_w": 16,
+          "native_h": 25,
+          "clue": 3,
+          "plate": "R03#4"
+        },
+        {
+          "sample_id": "11-035706-099_R07_2",
+          "provenance": "S16_independent",
+          "native_w": 17,
+          "native_h": 25,
+          "clue": 3,
+          "plate": "R07#2"
+        },
+        {
+          "sample_id": "11-035706-099_R12_1",
+          "provenance": "S16_independent",
+          "native_w": 17,
+          "native_h": 25,
+          "clue": 3,
+          "plate": "R12#1"
+        },
+        {
+          "sample_id": "11-035706-099_R12_2",
+          "provenance": "S16_independent",
+          "native_w": 16,
+          "native_h": 25,
+          "clue": 3,
+          "plate": "R12#2"
+        },
+        {
+          "sample_id": "11-035706-099_C03_1",
+          "provenance": "S16_independent",
+          "native_w": 17,
+          "native_h": 26,
+          "clue": 3,
+          "plate": "C03#1"
+        },
+        {
+          "sample_id": "11-035706-099_C04_3",
+          "provenance": "S16_independent",
+          "native_w": 17,
+          "native_h": 26,
+          "clue": 3,
+          "plate": "C04#3"
+        },
+        {
+          "sample_id": "11-035706-099_C07_1",
+          "provenance": "S16_independent",
+          "native_w": 17,
+          "native_h": 26,
+          "clue": 3,
+          "plate": "C07#1"
+        },
+        {
+          "sample_id": "11-035706-099_C07_2",
+          "provenance": "S16_independent",
+          "native_w": 17,
+          "native_h": 26,
+          "clue": 3,
+          "plate": "C07#2"
+        },
+        {
+          "sample_id": "11-035706-099_C08_0",
+          "provenance": "S16_independent",
+          "native_w": 17,
+          "native_h": 26,
+          "clue": 3,
+          "plate": "C08#0"
+        },
+        {
+          "sample_id": "11-035706-099_C08_2",
+          "provenance": "S16_independent",
+          "native_w": 17,
+          "native_h": 26,
+          "clue": 3,
+          "plate": "C08#2"
+        },
+        {
+          "sample_id": "11-035706-099_C09_0",
+          "provenance": "S16_independent",
+          "native_w": 17,
+          "native_h": 26,
+          "clue": 3,
+          "plate": "C09#0"
+        }
+      ],
+      "status": "OK"
+    },
+    "4": {
+      "n": 12,
+      "samples": [
+        {
+          "sample_id": "11-035706-099_R00_1",
+          "provenance": "S16_independent",
+          "native_w": 19,
+          "native_h": 25,
+          "clue": 4,
+          "plate": "R00#1"
+        },
+        {
+          "sample_id": "11-035706-099_R06_0",
+          "provenance": "S16_independent",
+          "native_w": 19,
+          "native_h": 24,
+          "clue": 4,
+          "plate": "R06#0"
+        },
+        {
+          "sample_id": "11-035706-099_R06_1",
+          "provenance": "S16_independent",
+          "native_w": 19,
+          "native_h": 24,
+          "clue": 4,
+          "plate": "R06#1"
+        },
+        {
+          "sample_id": "11-035706-099_R07_1",
+          "provenance": "S16_independent",
+          "native_w": 19,
+          "native_h": 24,
+          "clue": 4,
+          "plate": "R07#1"
+        },
+        {
+          "sample_id": "11-035706-099_R11_0",
+          "provenance": "S16_independent",
+          "native_w": 17,
+          "native_h": 25,
+          "clue": 4,
+          "plate": "R11#0"
+        },
+        {
+          "sample_id": "11-035706-099_R12_0",
+          "provenance": "S16_independent",
+          "native_w": 19,
+          "native_h": 25,
+          "clue": 4,
+          "plate": "R12#0"
+        },
+        {
+          "sample_id": "11-035706-099_C01_2",
+          "provenance": "S16_independent",
+          "native_w": 19,
+          "native_h": 25,
+          "clue": 4,
+          "plate": "C01#2"
+        },
+        {
+          "sample_id": "11-035706-099_C02_0",
+          "provenance": "S16_independent",
+          "native_w": 19,
+          "native_h": 25,
+          "clue": 4,
+          "plate": "C02#0"
+        },
+        {
+          "sample_id": "11-035706-099_C02_2",
+          "provenance": "S16_independent",
+          "native_w": 19,
+          "native_h": 25,
+          "clue": 4,
+          "plate": "C02#2"
+        },
+        {
+          "sample_id": "11-035706-099_C03_2",
+          "provenance": "S16_independent",
+          "native_w": 19,
+          "native_h": 25,
+          "clue": 4,
+          "plate": "C03#2"
+        },
+        {
+          "sample_id": "11-035706-099_C04_2",
+          "provenance": "S16_independent",
+          "native_w": 19,
+          "native_h": 25,
+          "clue": 4,
+          "plate": "C04#2"
+        },
+        {
+          "sample_id": "11-035706-099_C06_2",
+          "provenance": "S16_independent",
+          "native_w": 19,
+          "native_h": 25,
+          "clue": 4,
+          "plate": "C06#2"
+        }
+      ],
+      "status": "OK"
+    },
+    "5": {
+      "n": 4,
+      "samples": [
+        {
+          "sample_id": "11-035706-099_R13_0",
+          "provenance": "S16_independent",
+          "native_w": 18,
+          "native_h": 25,
+          "clue": 5,
+          "plate": "R13#0"
+        },
+        {
+          "sample_id": "11-035706-099_C05_2",
+          "provenance": "S16_independent",
+          "native_w": 18,
+          "native_h": 26,
+          "clue": 5,
+          "plate": "C05#2"
+        },
+        {
+          "sample_id": "11-035706-099_C09_1",
+          "provenance": "S16_independent",
+          "native_w": 18,
+          "native_h": 26,
+          "clue": 5,
+          "plate": "C09#1"
+        },
+        {
+          "sample_id": "11-035706-099_C11_0",
+          "provenance": "S16_independent",
+          "native_w": 18,
+          "native_h": 26,
+          "clue": 5,
+          "plate": "C11#0"
+        }
+      ],
+      "status": "OK"
+    },
+    "6": {
+      "n": 1,
+      "samples": [
+        {
+          "sample_id": "11-035706-099_C10_2",
+          "provenance": "S16_independent",
+          "native_w": 19,
+          "native_h": 26,
+          "clue": 6,
+          "plate": "C10#2"
+        }
+      ],
+      "status": "LOW_SAMPLE"
+    },
+    "7": {
+      "n": 1,
+      "samples": [
+        {
+          "sample_id": "11-035706-099_R10_1",
+          "provenance": "S16_independent",
+          "native_w": 16,
+          "native_h": 25,
+          "clue": 7,
+          "plate": "R10#1"
+        }
+      ],
+      "status": "LOW_SAMPLE"
+    },
+    "8": {
+      "n": 1,
+      "samples": [
+        {
+          "sample_id": "11-035706-099_R09_0",
+          "provenance": "S16_independent",
+          "native_w": 17,
+          "native_h": 25,
+          "clue": 8,
+          "plate": "R09#0"
+        }
+      ],
+      "status": "LOW_SAMPLE"
+    },
+    "9": {
+      "n": 0,
+      "samples": [],
+      "status": "NO_REAL_SAMPLE"
+    }
+  }
+}
