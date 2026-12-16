@@ -1,13 +1,14 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-在数织截图上绘制棋盘 16 条横线 + 16 条竖线（红色），用于人工检查棋盘定位精度。
+在数织截图上绘制棋盘网格线（红色），自动识别 N×N（10×10 / 15×15 等），用于检查棋盘定位精度。
 
 做法（不修改 src/ 冻结模块）：
-  1. 用现有 layout.detect_layout() 找到 15×15 棋盘的格色区域（左上/右下锚点）。
-  2. 在棋盘内部做投影，逐条定位 14 条内部横/竖网格线中心（允许红色标注线覆盖）。
-  3. 在棋盘外沿做棕色边框检测，定位 4 条外边框中心。
-  4. 用 16 条横线 + 16 条竖线画红色覆盖图，并打印各线坐标与间距。
+  1. 用现有 layout.detect_layout() 找到棋盘的近似区域（作为搜索范围，不假设 N=15）。
+  2. 在棋盘内部统计「棕色网格线 + 红色标注线」像素在每一列/每一行的覆盖率：
+     贯穿整个棋盘的线覆盖率 >0.55，而单个已填格子的覆盖率远低于该阈值。
+  3. 取覆盖率峰值，自动得到竖线数、横线数；要求横竖数量一致，N = 线数 - 1。
+  4. 叠加红色网格线并打印 N、每条线坐标、间距，便于核对精度。
 
 用法：
   python tools/draw_board_grid.py <截图路径> [输出路径]
@@ -23,63 +24,39 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
 import layout  # noqa: E402
 
-CELL_BGR = np.array([222, 239, 238], np.int16)
-N_LINES = 16
-N_INNER = 14
 
-
-def _run_centers(scores: np.ndarray, offset: int, thr: float = 0.55) -> list[float]:
-    """取 scores 中连续 >thr 的峰，返回每个峰的加权中心（加 offset 还原坐标）。"""
+def _line_runs(score: np.ndarray, lo: int, hi: int, thr: float = 0.55,
+               max_width: int = 11):
+    """在 score[lo..hi] 里找连续 >thr 的峰（宽度≤max_width），返回加权中心。"""
+    lo = max(0, lo)
+    hi = min(len(score) - 1, hi)
+    if hi < lo:
+        return []
+    seg = score[lo:hi + 1]
     out = []
     start = None
-    for i, v in enumerate(scores):
+    for i, v in enumerate(seg):
         if v > thr and start is None:
             start = i
         elif v <= thr and start is not None:
-            seg = scores[start:i]
-            xs = np.arange(start, i, dtype=np.float64)
-            out.append(float((xs * seg).sum() / seg.sum()) + offset)
+            end = i
+            if 0 < end - start <= max_width:
+                w = seg[start:end]
+                xs = np.arange(start, end, dtype=np.float64)
+                out.append(float((xs * w).sum() / w.sum()) + lo)
             start = None
     if start is not None:
-        seg = scores[start:]
-        xs = np.arange(start, len(scores), dtype=np.float64)
-        out.append(float((xs * seg).sum() / seg.sum()) + offset)
+        end = len(seg)
+        if 0 < end - start <= max_width:
+            w = seg[start:end]
+            xs = np.arange(start, end, dtype=np.float64)
+            out.append(float((xs * w).sum() / w.sum()) + lo)
     return out
 
 
-def _outer_border_center(img: np.ndarray, board: dict):
-    """检测四条棕色外边框的中心；失败返回 None。"""
-    im = img.astype(np.int16)
-    B, G, R = im[:, :, 0], im[:, :, 1], im[:, :, 2]
-    brown = ((R < 195) & (G < 175) & (B < 175) &
-             ((R - G) >= 10) & ((G - B) >= 10))
-
-    bx, by, bx1, by1 = board["x"], board["y"], board["x1"], board["y1"]
-    y_a, y_b = by + 12, by1 - 12
-    x_a, x_b = bx + 12, bx1 - 12
-
-    def find_1d(sig, lo, hi, approx):
-        lo = max(0, lo)
-        hi = min(len(sig) - 1, hi)
-        seg = sig[lo:hi + 1]
-        runs = _run_centers(seg, lo, 0.5)
-        if not runs:
-            return None
-        return min(runs, key=lambda c: abs(c - approx))
-
-    cs = brown[y_a:y_b, :].mean(axis=0)
-    rs = brown[:, x_a:x_b].mean(axis=1)
-    left = find_1d(cs, bx - 8, bx + 6, bx - 1)
-    right = find_1d(cs, bx1 - 6, bx1 + 12, bx1 + 2)
-    top = find_1d(rs, by - 8, by + 6, by - 1)
-    bottom = find_1d(rs, by1 - 6, by1 + 12, by1 + 2)
-    if None in (left, right, top, bottom):
-        return None
-    return float(left), float(right), float(top), float(bottom)
-
-
 def detect_grid_lines(img: np.ndarray):
-    """返回 dict：board/竖线坐标/横线坐标/方法说明。"""
+    """返回 dict：N / 竖线坐标 xs / 横线坐标 ys / 方法说明。"""
+    h, w = img.shape[:2]
     L = layout.detect_layout(img)
     b = L.get("board")
     if not b:
@@ -87,40 +64,49 @@ def detect_grid_lines(img: np.ndarray):
     bx, by, bx1, by1 = b["x"], b["y"], b["x1"], b["y1"]
 
     im = img.astype(np.int16)
-    notcell = (np.abs(im - CELL_BGR).max(axis=2) > 25)
-    # 只在棋盘内部（避开外边框）做投影，检测 14 条内部线
-    y_a, y_b = by + 12, by1 - 12
-    x_a, x_b = bx + 12, bx1 - 12
-    vs = notcell[y_a:y_b, bx:bx1 + 1].mean(axis=0)
-    hs = notcell[by:by1 + 1, x_a:x_b].mean(axis=1)
-    v_in = _run_centers(vs, bx, 0.55)
-    h_in = _run_centers(hs, by, 0.55)
-    # 过滤过宽的异常峰（正常线宽 1~6px）
-    v_in = [c for c in v_in if bx + 3 < c < bx1 - 3]
-    h_in = [c for c in h_in if by + 3 < c < by1 - 3]
+    B, G, R = im[:, :, 0], im[:, :, 1], im[:, :, 2]
+    # 棕色网格线（含抗锯齿像素）：R<195、G<175、B<175，且偏棕
+    brown = ((R < 195) & (G < 175) & (B < 175) &
+             ((R - G) >= 10) & ((G - B) >= 10))
+    # 用户手画的红线（例如用于示范网格位置）
+    red = (R > 200) & (G < 90) & (B < 90)
+    ev = (brown | red).astype(np.float32)
 
-    outer = _outer_border_center(img, b)
-    used = "projection+measured-border"
-    if len(v_in) == N_INNER and len(h_in) == N_INNER and outer:
-        left, right, top, bottom = outer
-        xs = [left] + sorted(v_in) + [right]
-        ys = [top] + sorted(h_in) + [bottom]
+    # 扫描带：避开外边框附近的干扰，横向/纵向各向内缩 20px；只做投影，不受已填格子影响
+    ya, yb = max(0, by + 20), min(h, by1 - 20)
+    xa, xb = max(0, bx + 20), min(w, bx1 - 20)
+    if yb <= ya or xb <= xa:
+        raise RuntimeError("棋盘区域过小，无法扫描网格线: board=%s" % b)
+
+    vs = ev[ya:yb, :].mean(axis=0)   # 每一列在棋盘内部行上的覆盖率
+    hs = ev[:, xa:xb].mean(axis=1)   # 每一行在棋盘内部列上的覆盖率
+    x_lo, x_hi = max(0, bx - 25), min(w - 1, bx1 + 25)
+    y_lo, y_hi = max(0, by - 25), min(h - 1, by1 + 25)
+    xs = _line_runs(vs, x_lo, x_hi)
+    ys = _line_runs(hs, y_lo, y_hi)
+
+    if len(xs) >= 4 and len(xs) == len(ys):
+        n = len(xs) - 1
+        method = "projection-evidence"
     else:
-        # 兜底：直接用 layout 的格色框做等分（较粗，仅保证能画）
-        used = "uniform-from-board(fallback)"
-        xs = [bx + i * (b["w"] / 15.0) for i in range(N_LINES)]
-        ys = [by + i * (b["h"] / 15.0) for i in range(N_LINES)]
-        if outer:
-            xs[0], xs[15] = outer[0], outer[1]
-            ys[0], ys[15] = outer[2], outer[3]
+        # 兜底：用提示板块数推 N，再在格色框内等分（仅在投影异常时使用）
+        nc = len(L.get("col_plates", []))
+        nr = len(L.get("row_plates", []))
+        n = nc if nc == nr and n >= 2 else 15
+        xs = [bx + i * (b["w"] / float(n)) for i in range(n + 1)]
+        ys = [by + i * (b["h"] / float(n)) for i in range(n + 1)]
+        method = "uniform-fallback"
+        if not (len(L.get("col_plates", [])) == n and len(L.get("row_plates", [])) == n):
+            method += "(GUESS n=%d from board)" % n
 
     return {
         "layout": L,
         "board_cell_color": b,
+        "n": n,
         "xs": xs,
         "ys": ys,
-        "method": used,
-        "interior_found": [len(v_in), len(h_in)],
+        "method": method,
+        "raw_counts": [len(xs), len(ys)],
     }
 
 
@@ -131,10 +117,10 @@ def draw_red_grid(img: np.ndarray, xs: list[float], ys: list[float], thickness: 
     y1 = int(round(ys[-1]))
     x0 = int(round(xs[0]))
     x1 = int(round(xs[-1]))
-    for i, x in enumerate(xs):
+    for x in xs:
         xi = int(round(x))
         cv2.line(vis, (xi, y0), (xi, y1), red, thickness, cv2.LINE_AA)
-    for j, y in enumerate(ys):
+    for y in ys:
         yj = int(round(y))
         cv2.line(vis, (x0, yj), (x1, yj), red, thickness, cv2.LINE_AA)
     return vis
@@ -154,7 +140,7 @@ def main() -> int:
         return 1
 
     res = detect_grid_lines(img)
-    xs, ys = res["xs"], res["ys"]
+    n, xs, ys = res["n"], res["xs"], res["ys"]
     vis = draw_red_grid(img, xs, ys, thickness=2)
     ok, buf = cv2.imencode(".png", vis)
     if not ok:
@@ -163,18 +149,18 @@ def main() -> int:
     buf.tofile(out)
 
     print("image:", src, "size:", img.shape[1], "x", img.shape[0])
-    print("method:", res["method"], "interior_lines_found(V,H):", res["interior_found"])
+    print("grid:", "%dx%d" % (n, n), "| method:", res["method"])
     b = res["board_cell_color"]
-    print("layout board(cell-color): x0=%d y0=%d x1=%d y1=%d w=%d h=%d" %
+    print("layout board(cell-color/derived): x0=%d y0=%d x1=%d y1=%d w=%d h=%d" %
           (b["x"], b["y"], b["x1"], b["y1"], b["w"], b["h"]))
-    print("grid corners (line centers): TL=(%.2f, %.2f)  BR=(%.2f, %.2f)" %
+    print("grid outer corners (line centers): TL=(%.2f, %.2f)  BR=(%.2f, %.2f)" %
           (xs[0], ys[0], xs[-1], ys[-1]))
     print("vertical x (%d):" % len(xs), " ".join("%.2f" % v for v in xs))
     print("horizontal y (%d):" % len(ys), " ".join("%.2f" % v for v in ys))
-    print("v spacings:", " ".join("%.2f" % v for v in np.diff(xs)))
-    print("h spacings:", " ".join("%.2f" % v for v in np.diff(ys)))
-    print("v pitch mean=%.3f min=%.2f max=%.2f" % (np.diff(xs).mean(), np.diff(xs).min(), np.diff(xs).max()))
-    print("h pitch mean=%.3f min=%.2f max=%.2f" % (np.diff(ys).mean(), np.diff(ys).min(), np.diff(ys).max()))
+    dv = np.diff(xs)
+    dh = np.diff(ys)
+    print("v pitch mean=%.3f min=%.2f max=%.2f" % (dv.mean(), dv.min(), dv.max()))
+    print("h pitch mean=%.3f min=%.2f max=%.2f" % (dh.mean(), dh.min(), dh.max()))
     print("output:", out)
     return 0
 

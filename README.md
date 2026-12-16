@@ -45,7 +45,7 @@ python tools\recognize_shot.py 图片路径.png    # 指定截图
 python tools\draw_board_grid.py 截图路径.png [输出路径.png]
 ```
 
-先用既有 `layout.detect_layout()` 的格色棋盘框找到棋盘左上/右下锚点，再在棋盘内部做投影逐条定位 14 条内部横/竖网格线，并用棕色掩膜定位 4 条外边框，最终在截图上叠加 16 条横线 + 16 条竖线的红线并打印每条线坐标/间距。不修改冻结 `src/`，也不影响识别输出。
+先用既有 `layout.detect_layout()` 的棋盘框确定搜索范围，再用「棕色网格线 + 红标注线」逐行/逐列投影自动识别网格数量（10×10、15×15 等，不再写死 15），在截图上叠加全部红色网格线并打印 N、每条线坐标/间距。不修改冻结 `src/`，也不影响识别输出。
 
 ## 模板补丁
 
@@ -96,7 +96,7 @@ src/      冻结模块（来自旧仓库 f425eec 的 03_src，未改动）
 templates/digits/   116 份 N1 模板（S16 的 94 份 - 残缺8 1 份 + 干净8 2 份 + 9 2 份 + 6/7 各补 6 份 + 两位数 10 2 份 + 11 2 份 + 13 1 份 + 14 1 份 + 15 1 份）
 tools/run_recognize_v2.py   v2 识别脚本（load_templates 扫描 templates/digits 下全部数字目录 0~11、13、14、15）
 tools/recognize_shot.py     单图即时识别入口
-tools/draw_board_grid.py    棋盘 16×16 网格线检测与红线叠加（精度检查）
+tools/draw_board_grid.py    棋盘 N×N 网格线自动检测与红线叠加（支持 10×10 / 15×15；精度检查）
 samples/  6 张测试截图
 results/  v2_results.json + F_095555_R12_grouped.png
 docs/     v2_grouping_report.md、missing9_patch.md、missing8_patch.md、missing67_and_two_digit10_patch.md、two_digit_11_13_patch.md、two_digit_14_patch.md、two_digit_15_patch.md
