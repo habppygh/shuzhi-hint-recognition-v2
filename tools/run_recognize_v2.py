@@ -19,7 +19,9 @@
 （第23关C04、第20关C04，见 docs/missing8_patch.md）；模板总数97，脚本函数未改。
 2026-12-16 补丁3：补充 6/7 各 6 份干净模板（见 docs/missing67_and_two_digit10_patch.md）；
 并新增两位数整块模板类 `10`（templates/digits/10，2 份，处理粘连成单块的 10）。
-load_templates 改为扫描 templates/digits 下全部数字目录（0~10），切割/分组/距离未改。
+load_templates 改为扫描 templates/digits 下全部数字目录（0~13，现有 0~11、13），切割/分组/距离未改。
+2026-12-16 补丁4：第24关顶部列板竖直两位数 11/13 被 10 模板误匹配；新增整块模板类 `11`（2份）、
+`13`（1份），模板总数 111→114；第24关 30/30，6图150板仍 150/150，第23关 30/30。
 """
 import os, sys, json, glob
 

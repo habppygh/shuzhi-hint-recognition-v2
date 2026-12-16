@@ -1,0 +1,23 @@
+{
+  "sample_id": "16-205449-181_C14_0",
+  "digit": 11,
+  "provenance": "external_patch_two_digit_level24",
+  "source_image": "MuMu-20261216-205449-181.png",
+  "source_sha256": "60372763650C5B45D52F7C7C9EA66ECD304A5AB309DB5274C62ED60AEC0A9572",
+  "plate_kind": "col",
+  "plate_index": 14,
+  "band_index": 0,
+  "clue": 11,
+  "bbox_in_image": {
+    "x": 670,
+    "y": 473,
+    "w": 24,
+    "h": 25
+  },
+  "native_w": 24,
+  "native_h": 25,
+  "ink_px": 405,
+  "normalize_scheme": "N1_h24_center",
+  "two_digit_template": true,
+  "note": "两位数 11（顶部列板竖直两位数块）"
+}
