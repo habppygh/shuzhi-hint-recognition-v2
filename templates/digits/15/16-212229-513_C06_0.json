@@ -9,15 +9,16 @@
   "band_index": 0,
   "clue": 15,
   "bbox_in_image": {
-    "x": 353,
-    "y": 473,
-    "w": 29,
-    "h": 26
+    "x": 351,
+    "y": 471,
+    "w": 33,
+    "h": 30
   },
-  "native_w": 29,
-  "native_h": 26,
+  "native_w": 33,
+  "native_h": 30,
   "ink_px": 550,
   "normalize_scheme": "N1_h24_center",
   "two_digit_template": true,
-  "note": "两位数 15（顶部列板竖直两位数块；整块plate全宽掩膜提取，避免INSET=2裁掉左侧，参考13重切修正）"
+  "note": "两位数 15（顶部列板竖直两位数块；整块plate全宽掩膜提取，并在原图左右/上下各保留2px留白（避免视觉贴边裁切；归一化前仍由冻结normalize按墨迹紧框处理））",
+  "pad_px": 2
 }

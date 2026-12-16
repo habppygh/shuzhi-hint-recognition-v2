@@ -1004,8 +1004,8 @@
         {
           "sample_id": "16-212229-513_C06_0",
           "provenance": "external_patch_two_digit_15_fullwidth",
-          "native_w": 29,
-          "native_h": 26,
+          "native_w": 33,
+          "native_h": 30,
           "clue": 15,
           "plate": "C06#0"
         }
