@@ -3,7 +3,7 @@
   "scheme_desc": "等比缩放到高 24，保持宽高比，按外接框中心贴到 32x32",
   "canvas": 32,
   "target": 24,
-  "source": "S16 only + patches: digit 9 (level23), digit 8 clean replacement (level23/level20), digits 6/7 supplement + two-digit 10 (level18/19/20/22/23), two-digit 11/13 (level24)",
+  "source": "S16 only + patches: digit 9 (level23), digit 8 clean replacement (level23/level20), digits 6/7 supplement + two-digit 10 (level18/19/20/22/23), two-digit 11 (level24), two-digit 13 full-width recut (level24)",
   "backup_of_previous": "digits_20261213-222251",
   "digits": {
     "0": {
@@ -989,8 +989,8 @@
       "samples": [
         {
           "sample_id": "16-205449-181_C06_0",
-          "provenance": "external_patch_two_digit_level24",
-          "native_w": 27,
+          "provenance": "external_patch_two_digit_level24_fullwidth",
+          "native_w": 29,
           "native_h": 26,
           "clue": 131,
           "plate": "C06#0"
@@ -1001,10 +1001,8 @@
   },
   "last_patch": {
     "digit": 13,
-    "added_samples": [
-      "16-205449-181_C06_0"
-    ],
-    "reason": "顶部列线索竖直两位数 13 被误判为 10，补整块模板类 13（1 份）",
+    "sample_id": "16-205449-181_C06_0",
+    "reason": "修正13模板：原plate_roi(INSET=2)裁掉左侧2px导致十位1左钩残缺，改整块plate全宽重切，bbox 27->29px",
     "date": "2026-12-16"
   },
   "patches": [

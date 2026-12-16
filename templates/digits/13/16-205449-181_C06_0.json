@@ -1,7 +1,7 @@
 {
   "sample_id": "16-205449-181_C06_0",
   "digit": 13,
-  "provenance": "external_patch_two_digit_level24",
+  "provenance": "external_patch_two_digit_level24_fullwidth",
   "source_image": "MuMu-20261216-205449-181.png",
   "source_sha256": "60372763650C5B45D52F7C7C9EA66ECD304A5AB309DB5274C62ED60AEC0A9572",
   "plate_kind": "col",
@@ -9,15 +9,15 @@
   "band_index": 0,
   "clue": 131,
   "bbox_in_image": {
-    "x": 355,
+    "x": 353,
     "y": 443,
-    "w": 27,
+    "w": 29,
     "h": 26
   },
-  "native_w": 27,
+  "native_w": 29,
   "native_h": 26,
-  "ink_px": 511,
+  "ink_px": 525,
   "normalize_scheme": "N1_h24_center",
   "two_digit_template": true,
-  "note": "两位数 13（顶部列板竖直两位数块，x方向无零间隙粘连）"
+  "note": "两位数 13；修正重切：plate_roi INSET=2 会裁掉左侧2px（x=353,354），改用整块plate全宽掩膜提取，保留十位1左钩完整"
 }
