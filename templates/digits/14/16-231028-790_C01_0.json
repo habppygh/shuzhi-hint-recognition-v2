@@ -1,0 +1,24 @@
+{
+  "sample_id": "16-231028-790_C01_0",
+  "digit": 14,
+  "provenance": "external_patch_two_digit_14_fullwidth",
+  "source_image": "MuMu-20261216-231028-790.png",
+  "source_sha256": "2F9D913854DB719B3E2A32BF7AF17B3F664B46E25873A316ABCBC9DA624314CF",
+  "plate_kind": "col",
+  "plate_index": 1,
+  "band_index": 0,
+  "clue": 14,
+  "bbox_in_image": {
+    "x": 154,
+    "y": 471,
+    "w": 33,
+    "h": 29
+  },
+  "native_w": 33,
+  "native_h": 29,
+  "ink_px": 506,
+  "normalize_scheme": "N1_h24_center",
+  "two_digit_template": true,
+  "pad_px": 2,
+  "note": "两位数 14（顶部列板 C01，原先被误判为10；plate 内部全宽掩膜紧框29x25 + 原图四周2px留白 -> 33x29）"
+}

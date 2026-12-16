@@ -11,7 +11,7 @@
 2. `src/inkmask.py`：非底板色即笔画的前景掩膜 + 残渣清理
 3. `src/char_bands.py`：投影法切出字块（bands）
 4. `src/m3_templates.py`：`N1_h24_center` 归一化到 32×32 二值
-5. `src/m3b1_classifier.py`：Hamming / IoU / 欧氏最近邻，从 S16 模板 + 补丁模板（共 115 份，类 `0~11、13、15`）里取 1-NN
+5. `src/m3b1_classifier.py`：Hamming / IoU / 欧氏最近邻，从 S16 模板 + 补丁模板（共 116 份，类 `0~11、13、14、15`）里取 1-NN
 6. **v2 新增** `tools/run_recognize_v2.py`：按字距 `advance = 后一块起点 − 前一块起点` 分组
    - `advance ≤ 16` → 同一条线索（多位数，如 `1`,`1` → `11`）
    - `advance ≥ 17` → 另起一条线索
@@ -46,6 +46,7 @@ python tools\recognize_shot.py 图片路径.png    # 指定截图
 - **数字 6/7 补充 + 两位数 10**：S16 中 `6`、`7` 各只出现 1 次；本次各补 6 份干净模板（1→7，覆盖 15×15 与 10×10 字号）。两位数 `10` 在 10×10 界面粘连成单个 43px 宽块，原先被误判为 `8`/`4`；新增整块两位数模板类 `10`（2 份）。`load_templates` 改为扫描 `templates/digits/` 下全部数字目录。详见 `docs/missing67_and_two_digit10_patch.md`。
 - **两位数 11/13**：第24关顶部列线索中的竖直两位数 `11`（2 处）、`13`（1 处）此前没有整块模板，被 `10` 模板误匹配。补整块模板类 `11`（2 份）、`13`（1 份）；模板总数 111→114。详见 `docs/two_digit_11_13_patch.md`。
 - **两位数 15**：截图 `MuMu-20261216-212229-513.png` 顶部第7列竖直两位数 `15` 被误判为 `13`。按13的全宽重切方式，从整块 plate 全宽掩膜提取 `15` 整块模板 1 份；样本在原图四周各加 2px 留白存为 33×30（墨迹 29×26、ink=550，归一化结果不变），模板总数 114→115。详见 `docs/two_digit_15_patch.md`。
+- **两位数 14**：截图 `MuMu-20261216-231028-790.png` 顶部第2列竖直两位数 `14` 被误判为 `10`。从 plate 内部（x=156 起，避开左边抗锯齿）全宽掩膜提取 1 份，样本四周加 2px 留白存为 33×29（墨迹 29×25、ink=506），模板总数 115→116。详见 `docs/two_digit_14_patch.md`。
 
 多次补丁都**未改** layout / inkmask / normalize / 分类器距离 / 分组阈值。
 
@@ -73,9 +74,9 @@ python tools\recognize_shot.py 图片路径.png    # 指定截图
 
 ## 已知局限（未修改）
 
-- `0` 仍只有 1 份派生模板；`8`、`9`、`10`、`11` 各 2 份，`13`、`15` 各 1 份（均为 LOW_SAMPLE）。`12`、`14` 暂无整块模板样本。
+- `0` 仍只有 1 份派生模板；`8`、`9`、`10`、`11` 各 2 份，`13`、`14`、`15` 各 1 份（均为 LOW_SAMPLE）。`12` 暂无整块模板样本。
 - 两位数 `11` 有两种形态：第22关 R12 是两个独立 `1` 字块由 advance=12 分组拼成；第24关顶部列板是同一行内竖直方向未切开的整块 `11`，现由整块模板类 `11` 匹配。
-- 列轴（垂直）两位数目前覆盖 15×15 截图中的 `11`/`13`/`15` 整块形态；其它关卡字号或 `12/14` 尚需真实样本。
+- 列轴（垂直）两位数目前覆盖 15×15 截图中的 `11`/`13`/`14`/`15` 整块形态；其它关卡字号或 `12` 尚需真实样本。
 - 左侧行板最右端字符贴近 ROI 右边界（`INSET=2`），右侧可能被裁掉 1~2px；用顶部列板干净模板规避，未改冻结的 `inkmask.py`。
 - 两位数 `13` 模板首次从顶部列板 `plate_roi`（`INSET=2`）切出时左侧也被裁掉 2px（十位 1 左钩残缺），已改为整块 plate 全宽重切（bbox x=353, w=29, ink=525），记录见 `docs/two_digit_11_13_patch.md`；同批核查两份 `11` 模板未被裁切。
 - 10×10 棋盘未支持（layout 硬编码 15×15）。
@@ -84,9 +85,9 @@ python tools\recognize_shot.py 图片路径.png    # 指定截图
 
 ```
 src/      冻结模块（来自旧仓库 f425eec 的 03_src，未改动）
-templates/digits/   115 份 N1 模板（S16 的 94 份 - 残缺8 1 份 + 干净8 2 份 + 9 2 份 + 6/7 各补 6 份 + 两位数 10 2 份 + 11 2 份 + 13 1 份 + 15 1 份）
-tools/run_recognize_v2.py   v2 识别脚本（load_templates 扫描 templates/digits 下全部数字目录 0~11、13、15）
+templates/digits/   116 份 N1 模板（S16 的 94 份 - 残缺8 1 份 + 干净8 2 份 + 9 2 份 + 6/7 各补 6 份 + 两位数 10 2 份 + 11 2 份 + 13 1 份 + 14 1 份 + 15 1 份）
+tools/run_recognize_v2.py   v2 识别脚本（load_templates 扫描 templates/digits 下全部数字目录 0~11、13、14、15）
 samples/  6 张测试截图
 results/  v2_results.json + F_095555_R12_grouped.png
-docs/     v2_grouping_report.md、missing9_patch.md、missing8_patch.md、missing67_and_two_digit10_patch.md、two_digit_11_13_patch.md、two_digit_15_patch.md
+docs/     v2_grouping_report.md、missing9_patch.md、missing8_patch.md、missing67_and_two_digit10_patch.md、two_digit_11_13_patch.md、two_digit_14_patch.md、two_digit_15_patch.md
 ```
