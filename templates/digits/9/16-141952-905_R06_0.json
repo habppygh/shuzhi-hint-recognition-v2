@@ -1,0 +1,22 @@
+{
+  "sample_id": "16-141952-905_R06_0",
+  "digit": 9,
+  "provenance": "external_patch_level23",
+  "source_image": "MuMu-20261216-141952-905.png",
+  "source_sha256": "F312DED1BEB23C4FE3E489D3AF7B5F47782F027D8220E310DB18A138FE53D41C",
+  "plate_kind": "row",
+  "plate_index": 6,
+  "band_index": 0,
+  "clue": 91,
+  "bbox_in_image": {
+    "x": 67,
+    "y": 748,
+    "w": 19,
+    "h": 25
+  },
+  "native_w": 19,
+  "native_h": 25,
+  "ink_px": 353,
+  "normalize_scheme": "N1_h24_center",
+  "note": "S16 模板库缺数字9；由独立截图第23关的 9 字块补充（仅补缺失类，不改归一化与分类器）"
+}

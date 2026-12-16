@@ -3,7 +3,7 @@
   "scheme_desc": "等比缩放到高 24，保持宽高比，按外接框中心贴到 32x32",
   "canvas": 32,
   "target": 24,
-  "source": "S16 only",
+  "source": "S16 only + digit 9 patch from MuMu-20261216-141952-905",
   "backup_of_previous": "digits_20261213-222251",
   "digits": {
     "0": {
@@ -813,9 +813,38 @@
       "status": "LOW_SAMPLE"
     },
     "9": {
-      "n": 0,
-      "samples": [],
-      "status": "NO_REAL_SAMPLE"
+      "n": 2,
+      "samples": [
+        {
+          "sample_id": "16-141952-905_R06_0",
+          "provenance": "external_patch_level23",
+          "native_w": 19,
+          "native_h": 25,
+          "clue": 91,
+          "plate": "R06#0"
+        },
+        {
+          "sample_id": "16-141952-905_C05_0",
+          "provenance": "external_patch_level23",
+          "native_w": 18,
+          "native_h": 26,
+          "clue": 91,
+          "plate": "C05#0"
+        }
+      ],
+      "status": "LOW_SAMPLE",
+      "patch_note": "S16 missing digit 9; added from MuMu-20261216-141952-905 (2 glyphs)"
     }
+  },
+  "last_patch": {
+    "digit": 9,
+    "added_samples": [
+      "16-141952-905_R06_0",
+      "16-141952-905_C05_0"
+    ],
+    "source_image": "MuMu-20261216-141952-905.png",
+    "source_sha256": "F312DED1BEB23C4FE3E489D3AF7B5F47782F027D8220E310DB18A138FE53D41C",
+    "reason": "S16 模板库无 9，导致 1-NN 把 9 误判为 8 或 0",
+    "date": "2026-12-16"
   }
 }

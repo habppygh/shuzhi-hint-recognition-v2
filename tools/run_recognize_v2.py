@@ -12,6 +12,9 @@
 
 不改的部分：layout / inkmask / char_bands / N1 归一化 / 1-NN(Hamming) 全部直接调用 repo/03_src 冻结实现，
 不改任何阈值、模板、参数。分类器输出仍原样保留（如模板缺失导致的 9→8、6→8 不在本次改动范围）。
+
+2026-12-16 补丁：S16 模板库缺数字 9，导致 9→8/9→0。已仅在 templates/digits/9/ 增加 2 份 N1 模板
+（来源 MuMu-20261216-141952-905.png，见 docs/missing9_patch.md）；本脚本的切割/分组/分类函数未改。
 """
 import os, sys, json, glob
 
@@ -243,7 +246,7 @@ def main():
             cid, os.path.basename(path), res["size"][0], res["size"][1], res["layout_ok"],
             res["n_plates"][0], res["n_plates"][1], given))
         for kind in ("col", "row"):
-            print("  [%s]" % ("顶部列板 -> 行线索" if kind == "col" else "左侧行板 -> 列线索"))
+            print("  [%s]" % ("顶部列板 -> 列线索" if kind == "col" else "左侧行板 -> 行线索"))
             for r in res["plates"][kind]:
                 tag = ("C" if kind == "col" else "R") + "%02d" % r["i"]
                 old_s = " ".join(r["old_clues"])

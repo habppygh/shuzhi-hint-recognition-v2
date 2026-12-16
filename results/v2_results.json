@@ -1,6 +1,6 @@
 {
  "adv_merge_max": 16.0,
- "template_count": 94,
+ "template_count": 96,
  "cases": {
   "A_input_new": {
    "file": "level18_crop.png",
@@ -1648,8 +1648,8 @@
         "start": 85,
         "w": 17,
         "h": 24,
-        "pred": 8,
-        "d1": 0.087891,
+        "pred": 9,
+        "d1": 0.060547,
         "img_bbox": [
          87,
          184,
@@ -1662,10 +1662,10 @@
       "advances": [],
       "edge_gaps": [],
       "old_clues": [
-       "8"
+       "9"
       ],
       "new_clues": [
-       "8"
+       "9"
       ],
       "groups": [
        [
@@ -1674,7 +1674,7 @@
       ],
       "clues": [
        {
-        "text": "8",
+        "text": "9",
         "glyph_idx": [
          0
         ],
@@ -3403,8 +3403,8 @@
    },
    "score": {
     "plates": 30,
-    "exact_old": 28,
-    "exact_new": 28,
+    "exact_old": 29,
+    "exact_new": 29,
     "changed": [],
     "wrong_new": [
      {
@@ -3412,12 +3412,6 @@
       "i": 0,
       "pred": "8",
       "gt": "6"
-     },
-     {
-      "kind": "row",
-      "i": 1,
-      "pred": "8",
-      "gt": "9"
      }
     ]
    }
@@ -5068,8 +5062,8 @@
         "start": 86,
         "w": 17,
         "h": 24,
-        "pred": 8,
-        "d1": 0.087891,
+        "pred": 9,
+        "d1": 0.060547,
         "img_bbox": [
          90,
          551,
@@ -5082,10 +5076,10 @@
       "advances": [],
       "edge_gaps": [],
       "old_clues": [
-       "8"
+       "9"
       ],
       "new_clues": [
-       "8"
+       "9"
       ],
       "groups": [
        [
@@ -5094,7 +5088,7 @@
       ],
       "clues": [
        {
-        "text": "8",
+        "text": "9",
         "glyph_idx": [
          0
         ],
@@ -6823,8 +6817,8 @@
    },
    "score": {
     "plates": 30,
-    "exact_old": 28,
-    "exact_new": 28,
+    "exact_old": 29,
+    "exact_new": 29,
     "changed": [],
     "wrong_new": [
      {
@@ -6832,12 +6826,6 @@
       "i": 0,
       "pred": "8",
       "gt": "6"
-     },
-     {
-      "kind": "row",
-      "i": 1,
-      "pred": "8",
-      "gt": "9"
      }
     ]
    }
@@ -8252,8 +8240,8 @@
         "start": 68,
         "w": 27,
         "h": 39,
-        "pred": 0,
-        "d1": 0.069336,
+        "pred": 9,
+        "d1": 0.025391,
         "img_bbox": [
          83,
          778,
@@ -8266,10 +8254,10 @@
       "advances": [],
       "edge_gaps": [],
       "old_clues": [
-       "0"
+       "9"
       ],
       "new_clues": [
-       "0"
+       "9"
       ],
       "groups": [
        [
@@ -8278,7 +8266,7 @@
       ],
       "clues": [
        {
-        "text": "0",
+        "text": "9",
         "glyph_idx": [
          0
         ],
@@ -8599,16 +8587,10 @@
    },
    "score": {
     "plates": 20,
-    "exact_old": 17,
-    "exact_new": 17,
+    "exact_old": 18,
+    "exact_new": 18,
     "changed": [],
     "wrong_new": [
-     {
-      "kind": "row",
-      "i": 4,
-      "pred": "0",
-      "gt": "9"
-     },
      {
       "kind": "row",
       "i": 5,
@@ -8743,8 +8725,8 @@
         "start": 104,
         "w": 28,
         "h": 39,
-        "pred": 0,
-        "d1": 0.0625,
+        "pred": 9,
+        "d1": 0.022461,
         "img_bbox": [
          181,
          488,
@@ -8757,10 +8739,10 @@
       "advances": [],
       "edge_gaps": [],
       "old_clues": [
-       "0"
+       "9"
       ],
       "new_clues": [
-       "0"
+       "9"
       ],
       "groups": [
        [
@@ -8769,7 +8751,7 @@
       ],
       "clues": [
        {
-        "text": "0",
+        "text": "9",
         "glyph_idx": [
          0
         ],
@@ -10579,16 +10561,10 @@
    },
    "score": {
     "plates": 20,
-    "exact_old": 18,
-    "exact_new": 18,
+    "exact_old": 19,
+    "exact_new": 19,
     "changed": [],
     "wrong_new": [
-     {
-      "kind": "col",
-      "i": 1,
-      "pred": "0",
-      "gt": "9"
-     },
      {
       "kind": "row",
       "i": 9,
