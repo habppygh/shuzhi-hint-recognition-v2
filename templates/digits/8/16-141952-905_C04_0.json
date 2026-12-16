@@ -1,0 +1,22 @@
+{
+  "sample_id": "16-141952-905_C04_0",
+  "digit": 8,
+  "provenance": "external_patch_clean8_level23",
+  "source_image": "MuMu-20261216-141952-905.png",
+  "source_sha256": "F312DED1BEB23C4FE3E489D3AF7B5F47782F027D8220E310DB18A138FE53D41C",
+  "plate_kind": "col",
+  "plate_index": 4,
+  "band_index": 0,
+  "clue": 8,
+  "bbox_in_image": {
+    "x": 280,
+    "y": 473,
+    "w": 18,
+    "h": 26
+  },
+  "native_w": 18,
+  "native_h": 26,
+  "ink_px": 380,
+  "normalize_scheme": "N1_h24_center",
+  "note": "替换 S16 被 ROI 右侧裁切的不合格模板8；取自顶部列提示板，左右轮廓完整"
+}

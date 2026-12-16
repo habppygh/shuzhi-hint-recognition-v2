@@ -3,7 +3,7 @@
   "scheme_desc": "等比缩放到高 24，保持宽高比，按外接框中心贴到 32x32",
   "canvas": 32,
   "target": 24,
-  "source": "S16 only + digit 9 patch from MuMu-20261216-141952-905",
+  "source": "S16 only + patches: digit 9 (level23), digit 8 clean replacement (level23/level20)",
   "backup_of_previous": "digits_20261213-222251",
   "digits": {
     "0": {
@@ -799,18 +799,27 @@
       "status": "LOW_SAMPLE"
     },
     "8": {
-      "n": 1,
+      "n": 2,
       "samples": [
         {
-          "sample_id": "11-035706-099_R09_0",
-          "provenance": "S16_independent",
-          "native_w": 17,
-          "native_h": 25,
+          "sample_id": "16-141952-905_C04_0",
+          "provenance": "external_patch_clean8_level23",
+          "native_w": 18,
+          "native_h": 26,
           "clue": 8,
-          "plate": "R09#0"
+          "plate": "C04#0"
+        },
+        {
+          "sample_id": "16-094826-532_C04_0",
+          "provenance": "external_patch_clean8_level20",
+          "native_w": 28,
+          "native_h": 39,
+          "clue": 8,
+          "plate": "C04#0"
         }
       ],
-      "status": "LOW_SAMPLE"
+      "status": "LOW_SAMPLE",
+      "patch_note": "替换 S16 右侧被裁切的 8（R09_0）；改用顶部列板完整 8（第23关、第20关各1份）"
     },
     "9": {
       "n": 2,
@@ -837,14 +846,40 @@
     }
   },
   "last_patch": {
-    "digit": 9,
-    "added_samples": [
-      "16-141952-905_R06_0",
-      "16-141952-905_C05_0"
+    "digit": 8,
+    "removed_samples": [
+      "11-035706-099_R09_0"
     ],
-    "source_image": "MuMu-20261216-141952-905.png",
-    "source_sha256": "F312DED1BEB23C4FE3E489D3AF7B5F47782F027D8220E310DB18A138FE53D41C",
-    "reason": "S16 模板库无 9，导致 1-NN 把 9 误判为 8 或 0",
+    "added_samples": [
+      "16-141952-905_C04_0",
+      "16-094826-532_C04_0"
+    ],
+    "reason": "旧模板8右侧被ROI裁掉（右边缘墨量21px，正常约7px），导致6被误判成8",
     "date": "2026-12-16"
-  }
+  },
+  "patches": [
+    {
+      "digit": 9,
+      "added_samples": [
+        "16-141952-905_R06_0",
+        "16-141952-905_C05_0"
+      ],
+      "source_image": "MuMu-20261216-141952-905.png",
+      "source_sha256": "F312DED1BEB23C4FE3E489D3AF7B5F47782F027D8220E310DB18A138FE53D41C",
+      "reason": "S16 模板库无 9，导致 1-NN 把 9 误判为 8 或 0",
+      "date": "2026-12-16"
+    },
+    {
+      "digit": 8,
+      "removed_samples": [
+        "11-035706-099_R09_0"
+      ],
+      "added_samples": [
+        "16-141952-905_C04_0",
+        "16-094826-532_C04_0"
+      ],
+      "reason": "旧模板8右侧被ROI裁掉（右边缘墨量21px，正常约7px），导致6被误判成8",
+      "date": "2026-12-16"
+    }
+  ]
 }

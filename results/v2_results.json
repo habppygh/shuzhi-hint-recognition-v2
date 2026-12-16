@@ -1,6 +1,6 @@
 {
  "adv_merge_max": 16.0,
- "template_count": 96,
+ "template_count": 97,
  "cases": {
   "A_input_new": {
    "file": "level18_crop.png",
@@ -1595,8 +1595,8 @@
         "start": 85,
         "w": 17,
         "h": 25,
-        "pred": 8,
-        "d1": 0.054688,
+        "pred": 6,
+        "d1": 0.068359,
         "img_bbox": [
          87,
          144,
@@ -1609,10 +1609,10 @@
       "advances": [],
       "edge_gaps": [],
       "old_clues": [
-       "8"
+       "6"
       ],
       "new_clues": [
-       "8"
+       "6"
       ],
       "groups": [
        [
@@ -1621,7 +1621,7 @@
       ],
       "clues": [
        {
-        "text": "8",
+        "text": "6",
         "glyph_idx": [
          0
         ],
@@ -3403,17 +3403,10 @@
    },
    "score": {
     "plates": 30,
-    "exact_old": 29,
-    "exact_new": 29,
+    "exact_old": 30,
+    "exact_new": 30,
     "changed": [],
-    "wrong_new": [
-     {
-      "kind": "row",
-      "i": 0,
-      "pred": "8",
-      "gt": "6"
-     }
-    ]
+    "wrong_new": []
    }
   },
   "B_083354": {
@@ -5009,8 +5002,8 @@
         "start": 86,
         "w": 17,
         "h": 25,
-        "pred": 8,
-        "d1": 0.054688,
+        "pred": 6,
+        "d1": 0.068359,
         "img_bbox": [
          90,
          511,
@@ -5023,10 +5016,10 @@
       "advances": [],
       "edge_gaps": [],
       "old_clues": [
-       "8"
+       "6"
       ],
       "new_clues": [
-       "8"
+       "6"
       ],
       "groups": [
        [
@@ -5035,7 +5028,7 @@
       ],
       "clues": [
        {
-        "text": "8",
+        "text": "6",
         "glyph_idx": [
          0
         ],
@@ -6817,17 +6810,10 @@
    },
    "score": {
     "plates": 30,
-    "exact_old": 29,
-    "exact_new": 29,
+    "exact_old": 30,
+    "exact_new": 30,
     "changed": [],
-    "wrong_new": [
-     {
-      "kind": "row",
-      "i": 0,
-      "pred": "8",
-      "gt": "6"
-     }
-    ]
+    "wrong_new": []
    }
   },
   "C_094514": {
@@ -8293,8 +8279,8 @@
         "start": 68,
         "w": 27,
         "h": 38,
-        "pred": 8,
-        "d1": 0.054688,
+        "pred": 6,
+        "d1": 0.056641,
         "img_bbox": [
          83,
          839,
@@ -8307,10 +8293,10 @@
       "advances": [],
       "edge_gaps": [],
       "old_clues": [
-       "8"
+       "6"
       ],
       "new_clues": [
-       "8"
+       "6"
       ],
       "groups": [
        [
@@ -8319,7 +8305,7 @@
       ],
       "clues": [
        {
-        "text": "8",
+        "text": "6",
         "glyph_idx": [
          0
         ],
@@ -8452,8 +8438,8 @@
         "start": 52,
         "w": 43,
         "h": 39,
-        "pred": 6,
-        "d1": 0.251953,
+        "pred": 8,
+        "d1": 0.24707,
         "img_bbox": [
          67,
          1013,
@@ -8466,10 +8452,10 @@
       "advances": [],
       "edge_gaps": [],
       "old_clues": [
-       "6"
+       "8"
       ],
       "new_clues": [
-       "6"
+       "8"
       ],
       "groups": [
        [
@@ -8478,7 +8464,7 @@
       ],
       "clues": [
        {
-        "text": "6",
+        "text": "8",
         "glyph_idx": [
          0
         ],
@@ -8587,20 +8573,14 @@
    },
    "score": {
     "plates": 20,
-    "exact_old": 18,
-    "exact_new": 18,
+    "exact_old": 19,
+    "exact_new": 19,
     "changed": [],
     "wrong_new": [
      {
       "kind": "row",
-      "i": 5,
-      "pred": "8",
-      "gt": "6"
-     },
-     {
-      "kind": "row",
       "i": 8,
-      "pred": "6",
+      "pred": "8",
       "gt": "10"
      }
     ]
@@ -8953,7 +8933,7 @@
         "w": 28,
         "h": 39,
         "pred": 8,
-        "d1": 0.035156,
+        "d1": 0.0,
         "img_bbox": [
          355,
          488,
@@ -10919,7 +10899,7 @@
         "w": 28,
         "h": 39,
         "pred": 8,
-        "d1": 0.035156,
+        "d1": 0.0,
         "img_bbox": [
          355,
          488,
@@ -10972,7 +10952,7 @@
         "w": 28,
         "h": 39,
         "pred": 8,
-        "d1": 0.035156,
+        "d1": 0.009766,
         "img_bbox": [
          416,
          488,
@@ -11751,7 +11731,7 @@
         "w": 27,
         "h": 39,
         "pred": 8,
-        "d1": 0.032227,
+        "d1": 0.02832,
         "img_bbox": [
          83,
          778,
@@ -11804,7 +11784,7 @@
         "w": 27,
         "h": 38,
         "pred": 8,
-        "d1": 0.023438,
+        "d1": 0.03125,
         "img_bbox": [
          83,
          839,
