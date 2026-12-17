@@ -3,7 +3,7 @@
   "scheme_desc": "等比缩放到高 24，保持宽高比，按外接框中心贴到 32x32",
   "canvas": 32,
   "target": 24,
-  "source": "S16 only + patches: digit 9 (level23), digit 8 clean replacement (level23/level20), digits 6/7 supplement + two-digit 10 (level18/19/20/22/23), two-digit 11 (level24), two-digit 13 full-width recut (level24), two-digit 15 full-width (level24+1 shot)",
+  "source": "S16 only + patches: digit 9 (level23), digit 8 clean replacement (level23/level20), digits 6/7 supplement + two-digit 10 (level18/19/20/22/23), two-digit 11 (level24), two-digit 13 full-width recut (level24), two-digit 15 full-width (level24+1 shot) + two-digit 12 full-width (shot 17-084800-271)",
   "backup_of_previous": "digits_20261213-222251",
   "digits": {
     "0": {
@@ -984,6 +984,20 @@
       ],
       "status": "LOW_SAMPLE"
     },
+    "12": {
+      "n": 1,
+      "samples": [
+        {
+          "sample_id": "17-084800-271_C04_0",
+          "provenance": "external_patch_two_digit_12_fullwidth",
+          "native_w": 33,
+          "native_h": 29,
+          "clue": 12,
+          "plate": "C04#0"
+        }
+      ],
+      "status": "LOW_SAMPLE"
+    },
     "13": {
       "n": 1,
       "samples": [
@@ -993,20 +1007,6 @@
           "native_w": 29,
           "native_h": 26,
           "clue": 131,
-          "plate": "C06#0"
-        }
-      ],
-      "status": "LOW_SAMPLE"
-    },
-    "15": {
-      "n": 1,
-      "samples": [
-        {
-          "sample_id": "16-212229-513_C06_0",
-          "provenance": "external_patch_two_digit_15_fullwidth",
-          "native_w": 33,
-          "native_h": 30,
-          "clue": 15,
           "plate": "C06#0"
         }
       ],
@@ -1025,15 +1025,29 @@
         }
       ],
       "status": "LOW_SAMPLE"
+    },
+    "15": {
+      "n": 1,
+      "samples": [
+        {
+          "sample_id": "16-212229-513_C06_0",
+          "provenance": "external_patch_two_digit_15_fullwidth",
+          "native_w": 33,
+          "native_h": 30,
+          "clue": 15,
+          "plate": "C06#0"
+        }
+      ],
+      "status": "LOW_SAMPLE"
     }
   },
   "last_patch": {
-    "digit": 14,
+    "digit": 12,
     "added_samples": [
-      "16-231028-790_C01_0"
+      "17-084800-271_C04_0"
     ],
-    "reason": "顶部第2列 C01 竖直两位数 14 被误判为 10，补整块模板类 14（1 份，全宽+2px留白）",
-    "date": "2026-12-16"
+    "reason": "顶部第5列 C04 竖直两位数 12 被误判为 10（当前复测为13），补整块模板类 12（1 份，全宽+2px留白）",
+    "date": "2026-12-17"
   },
   "patches": [
     {
@@ -1126,6 +1140,14 @@
       ],
       "reason": "顶部第2列 C01 竖直两位数 14 被误判为 10，补整块模板类 14（1 份，全宽+2px留白）",
       "date": "2026-12-16"
+    },
+    {
+      "digit": 12,
+      "added_samples": [
+        "17-084800-271_C04_0"
+      ],
+      "reason": "顶部第5列 C04 竖直两位数 12 被误判为 10（当前复测为13），补整块模板类 12（1 份，全宽+2px留白）",
+      "date": "2026-12-17"
     }
   ]
 }

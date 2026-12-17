@@ -1,0 +1,24 @@
+{
+  "sample_id": "17-084800-271_C04_0",
+  "digit": 12,
+  "provenance": "external_patch_two_digit_12_fullwidth",
+  "source_image": "MuMu-20261217-084800-271.png",
+  "source_sha256": "A470C23CF56FFCE653B55E313CD6DA25CC7195F35BCC28C24C3BD59C01FADAC6",
+  "plate_kind": "col",
+  "plate_index": 4,
+  "band_index": 0,
+  "clue": 12,
+  "bbox_in_image": {
+    "x": 271,
+    "y": 441,
+    "w": 33,
+    "h": 29
+  },
+  "native_w": 33,
+  "native_h": 29,
+  "ink_px": 529,
+  "normalize_scheme": "N1_h24_center",
+  "two_digit_template": true,
+  "pad_px": 2,
+  "note": "两位数 12（顶部列板 C04，原先模板库无类12被1-NN误判为10/13；plate 全宽掩膜紧框29x25 + 原图四周2px留白 -> 33x29）"
+}
